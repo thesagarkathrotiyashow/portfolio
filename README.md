@@ -52,50 +52,45 @@ npm run dev
 
 ## 🎨 Customization
 
-### Update Personal Information
+### Everything the site says lives in one file
 
-#### 1. Hero Section (`components/Hero.tsx`)
-
-- Update the name and introduction text
-- Replace the portrait placeholder with actual image:
-
-```tsx
-<Image
-	src="/your-portrait.jpg"
-	alt="Sagar Kathrotiya"
-	fill
-	className="object-cover"
-	priority
-/>
-```
-
-#### 2. Ventures (`components/Ventures.tsx`)
-
-Update the `ventures` array with actual company information:
+All copy, links and venture details are in [`lib/content.ts`](lib/content.ts).
+Edit there; the components read from it, so you never touch JSX to change text.
 
 ```typescript
-const ventures: Venture[] = [
+export const profile = {
+	name: "Sagar Kathrotiya",
+	role: "Entrepreneur",
+	intro: "The one line that has to do the work.",
+	summary: "Secondary line.",
+	email: "hello@sagarkathrotiya.com",
+};
+```
+
+**Social links.** Add a URL and the link appears in the hero automatically.
+An entry with an empty `href` is filtered out at render time, so a placeholder
+link can never ship:
+
+```typescript
+export const socials = [
+	{ label: "YouTube", href: "https://www.youtube.com/@sagarkathrotiyashow" },
+	{ label: "LinkedIn", href: "" }, // fill in to publish
+].filter((social) => social.href !== "");
+```
+
+**Ventures.** Each entry renders as one row in the Ventures section. `action`
+is the link text, `accent` is the dot colour:
+
+```typescript
+export const ventures: Venture[] = [
 	{
-		id: 1,
-		name: "Your Company Name",
+		name: "Your Company",
 		tagline: "One-line description",
-		description: "Full description of what the company does...",
-		link: "https://your-company-website.com",
+		description: "What the company does...",
+		href: "https://your-company.com",
+		action: "Work with us",
+		accent: "#8B2635",
 	},
-	// Add your 3 companies
-];
-```
-
-#### 3. Footer (`components/Footer.tsx`)
-
-Update the `socialLinks` array with your actual links:
-
-```typescript
-const socialLinks = [
-	{ name: "Email", href: "mailto:your@email.com" },
-	{ name: "LinkedIn", href: "https://linkedin.com/in/yourprofile" },
-	{ name: "Twitter", href: "https://twitter.com/yourhandle" },
-	{ name: "Podcast", href: "https://your-podcast-link.com" },
 ];
 ```
 
@@ -121,14 +116,18 @@ To change colors, edit `app/globals.css`:
 
 ```
 ├── app/
-│   ├── layout.tsx          # Root layout with fonts
-│   ├── page.tsx            # Main page composition
+│   ├── layout.tsx          # Root layout, fonts and metadata
+│   ├── page.tsx            # Page composition + Person JSON-LD
+│   ├── opengraph-image.tsx # Generated 1200x630 share image
 │   └── globals.css         # Global styles & variables
 ├── components/
-│   ├── Hero.tsx            # Hero section with name & portrait
-│   ├── Ventures.tsx        # Company showcase section
-│   └── Footer.tsx          # Footer with social links
-└── public/                 # Static assets (add images here)
+│   ├── Hero.tsx            # Name, positioning, calls to action
+│   ├── Ventures.tsx        # All three ventures as rows
+│   └── Footer.tsx          # Contact and copyright
+├── lib/
+│   └── content.ts          # Every piece of copy and every link
+└── public/
+    └── portrait.png        # Cut-out portrait (transparent background)
 ```
 
 ## 🚢 Deployment
@@ -153,22 +152,15 @@ npm run build
 npm run start
 ```
 
-## 📸 Adding Your Portrait
+## 📸 Replacing the Portrait
 
-1. Add your portrait image to the `public/` folder (e.g., `public/portrait.jpg`)
-2. Update `components/Hero.tsx` to use the image:
+1. Export a cut-out portrait with a transparent background as `public/portrait.png`
+2. Nothing else to change: `components/Hero.tsx` imports it directly, and Next.js
+   reads its dimensions at build time
 
-```tsx
-<Image
-	src="/portrait.jpg"
-	alt="Sagar Kathrotiya"
-	fill
-	className="object-cover"
-	priority
-/>
-```
-
-3. For best results, use a high-quality image with 3:4 aspect ratio (e.g., 1200x1600px)
+For a crisp result on retina screens, export at roughly **900x1200px**. The
+component displays it at 240-300px wide and never upscales beyond the source,
+so a small source file simply renders soft.
 
 ## 🎯 Performance
 
