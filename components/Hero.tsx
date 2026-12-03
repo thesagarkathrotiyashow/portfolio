@@ -10,12 +10,13 @@ export default function Hero() {
     <section className="px-6 pt-16 pb-20 md:px-10 md:pt-24 md:pb-28">
       <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16">
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.25em] text-accent">
-            {profile.role}
-          </p>
-
-          <h1 className="mt-5 font-playfair text-5xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-            {profile.name}
+          {/* One H1 reading "Hi, I'm Sagar Kathrotiya": the greeting is set
+              smaller so the name still carries the page visually. */}
+          <h1 className="font-playfair text-5xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+            <span className="block text-2xl font-normal tracking-normal text-neutral-500 sm:text-3xl">
+              Hi, I&rsquo;m
+            </span>
+            <span className="mt-2 block">{profile.name}</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-neutral-700 sm:text-xl">

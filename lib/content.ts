@@ -15,11 +15,14 @@ export const profile = {
 
 // Only add a profile here once you have the real URL — an empty string is skipped
 // at render time, so no placeholder link ever ships.
+// These also become the `sameAs` list in the Person schema, which is how search
+// engines tie the site to the person.
 export const socials: { label: string; href: string }[] = [
   { label: "YouTube", href: "https://www.youtube.com/@sagarkathrotiyashow" },
-  { label: "LinkedIn", href: "" },
-  { label: "X", href: "" },
-  { label: "Instagram", href: "" },
+  { label: "Spotify", href: "https://open.spotify.com/show/1ynoth7NZJKt7ZThpivglI" },
+  { label: "LinkedIn", href: "https://in.linkedin.com/in/sagar-kathrotiya" },
+  { label: "Instagram", href: "https://www.instagram.com/sagarkathrotiyashow/" },
+  { label: "Facebook", href: "https://www.facebook.com/sagar.kathrotiya.1/" },
 ].filter((social) => social.href !== "");
 
 export type Venture = {
@@ -61,4 +64,16 @@ export const ventures: Venture[] = [
   },
 ];
 
-export const siteUrl = "https://sagarkathrotiya.com";
+// The canonical host: the apex domain redirects here, so every URL the site
+// emits (canonical, Open Graph, sitemap) must use www.
+export const siteUrl = "https://www.sagarkathrotiya.com";
+
+// What search engines and link previews show. Kept apart from the page copy
+// because the wording that works in a search result is not the wording that
+// works on the page.
+export const seo = {
+  title: "Sagar Kathrotiya | Portfolio",
+  description:
+    "Explore the portfolio, projects, skills and professional experience of Sagar Kathrotiya.",
+  openGraphTitle: "Sagar Kathrotiya — Personal Portfolio",
+} as const;

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
-import { profile, siteUrl } from "@/lib/content";
+import { profile, seo, siteUrl } from "@/lib/content";
 import "./globals.css";
 
 // Only the weights the page actually uses.
@@ -18,24 +18,25 @@ const inter = Inter({
   display: "swap",
 });
 
-const title = `${profile.name} — ${profile.role}`;
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title,
-  description: profile.intro,
+  title: seo.title,
+  description: seo.description,
+  // Resolves against metadataBase to the www URL the apex domain redirects to.
+  // Next strips the trailing slash here; an empty path and "/" are the same
+  // resource, so this matches the sitemap entry.
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: siteUrl,
     siteName: profile.name,
-    title,
-    description: profile.intro,
+    title: seo.openGraphTitle,
+    description: seo.description,
   },
   twitter: {
     card: "summary_large_image",
-    title,
-    description: profile.intro,
+    title: seo.openGraphTitle,
+    description: seo.description,
   },
 };
 
