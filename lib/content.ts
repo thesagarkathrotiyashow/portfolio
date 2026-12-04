@@ -107,12 +107,14 @@ export const topics = [
   },
 ];
 
-// Where the contact form posts. FormSubmit relays straight to the inbox below
-// and needs no account — the first submission triggers a one-time confirmation
-// email to that address. Swap this for any endpoint that accepts JSON (Formspree,
-// Web3Forms, your own route handler) and nothing else has to change; if the
-// request fails the form falls back to opening the visitor's mail client.
-export const formEndpoint = `https://formsubmit.co/ajax/${profile.email}`;
+// Where the contact form posts: the activated FormSubmit alias for
+// contact@sagarkathrotiya.com. The token is used instead of the address so the
+// endpoint itself carries no inbox (the address is still shown on the page, by
+// design). Swap it for any endpoint that accepts JSON (Formspree, Web3Forms,
+// your own route handler) and nothing else has to change; if the request fails
+// the form falls back to opening the visitor's mail client.
+export const formEndpoint =
+  "https://formsubmit.co/ajax/12bc2c3339266cc7fea645b16f39b90a";
 
 // The canonical host: the apex domain redirects here, so every URL the site
 // emits (canonical, Open Graph, sitemap) must use www.
