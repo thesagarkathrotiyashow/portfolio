@@ -3,66 +3,116 @@
 
 export const profile = {
   name: "Sagar Kathrotiya",
+  initials: "SK",
   role: "Entrepreneur",
-  // The one line that has to do the work. Names all three ventures.
-  intro:
-    "I host The Sagar Kathrotiya Show, run Upsure Media, and build digital products at Okra.",
-  // Secondary line: what the visitor gets from being here.
-  summary:
-    "Conversations with founders and builders, and a team that helps brands tell their story well.",
-  email: "hello@sagarkathrotiya.com",
+  kicker: "Serial entrepreneur & podcaster",
+  email: "contact@sagarkathrotiya.com",
 } as const;
 
-// Only add a profile here once you have the real URL — an empty string is skipped
-// at render time, so no placeholder link ever ships.
-// These also become the `sameAs` list in the Person schema, which is how search
-// engines tie the site to the person.
+// Only add a profile here once you have the real URL — an empty string is
+// skipped at render time, so no placeholder link ever ships. These also become
+// the `sameAs` list in the Person schema, which is how search engines tie the
+// site to the person.
 export const socials: { label: string; href: string }[] = [
   { label: "YouTube", href: "https://www.youtube.com/@sagarkathrotiyashow" },
   { label: "Spotify", href: "https://open.spotify.com/show/1ynoth7NZJKt7ZThpivglI" },
-  { label: "LinkedIn", href: "https://in.linkedin.com/in/sagar-kathrotiya" },
   { label: "Instagram", href: "https://www.instagram.com/sagarkathrotiyashow/" },
+  { label: "LinkedIn", href: "https://in.linkedin.com/in/sagar-kathrotiya" },
   { label: "Facebook", href: "https://www.facebook.com/sagar.kathrotiya.1/" },
 ].filter((social) => social.href !== "");
 
 export type Venture = {
+  mark: "podcast" | "growth" | "ai";
+  role: string;
   name: string;
-  tagline: string;
   description: string;
+  tags: string[];
   href: string;
-  action: string;
-  accent: string;
+  linkLabel: string;
 };
 
 export const ventures: Venture[] = [
   {
+    mark: "podcast",
+    role: "Host",
     name: "The Sagar Kathrotiya Show",
-    tagline: "Conversations that Matter",
     description:
-      "A podcast exploring entrepreneurship, innovation, and the stories behind successful ventures. Deep conversations with founders, creators, and industry leaders.",
+      "Long-form conversations with India's founders, leaders and thinkers, across business, geopolitics, health and spirituality.",
+    tags: ["Business", "Geopolitics", "Culture", "Gujarati & Hindi"],
     href: "https://www.youtube.com/@sagarkathrotiyashow",
-    action: "Listen to the show",
-    accent: "#B91C1C",
+    linkLabel: "Watch on YouTube",
   },
   {
-    name: "Upsure Media",
-    tagline: "Strategic Media Solutions",
+    mark: "growth",
+    role: "Co-founder",
+    name: "UPSURE Media",
     description:
-      "Full-service media agency specializing in brand storytelling, digital strategy, and creative campaigns that drive real business results.",
-    href: "https://www.upsuremedia.com/",
-    action: "Work with Upsure",
-    accent: "#8B2635",
+      "A growth and media agency for D2C and B2B brands: branding, social, influencer and performance marketing, PR and AI-led solutions.",
+    tags: ["Branding", "Influencer", "Performance", "PR"],
+    href: "https://upsuremedia.com",
+    linkLabel: "upsuremedia.com",
   },
   {
-    name: "Okra Company",
-    tagline: "Building Digital Products",
+    mark: "ai",
+    role: "Co-founder",
+    name: "OKRA Tech Labs",
     description:
-      "Technology consultancy focused on building scalable digital products and innovative solutions for modern businesses.",
-    href: "https://www.okracompany.com/",
-    action: "See what we build",
-    accent: "#1A1A1A",
+      "An AI-native company building agentic automation, custom LLM solutions and products for creators and businesses.",
+    tags: ["Agentic AI", "Custom LLMs", "SaaS", "GenAI content"],
+    href: "https://okracompany.com",
+    linkLabel: "okracompany.com",
   },
 ];
+
+export const about = {
+  heading: "Engineer by degree, builder by instinct.",
+  photoCaption: "On the TEDx stage",
+} as const;
+
+export const connect = {
+  heading: "Let's build something.",
+  body: "Have an idea, a brand, a guest or a stage in mind? Reach out and I'll make sure it gets to the right desk.",
+} as const;
+
+export const contactPage = {
+  heading: "Let's talk.",
+  intro:
+    "Tell me a little about yourself and what you have in mind. Every field is required, so I can get back to you properly.",
+} as const;
+
+export const topics = [
+  {
+    id: "podcast",
+    value: "The Sagar Kathrotiya Show",
+    label: "The Sagar Kathrotiya Show",
+    hint: "Guest suggestion, sponsorship, collab with Sagar",
+  },
+  {
+    id: "upsure",
+    value: "UPSURE Media",
+    label: "UPSURE Media",
+    hint: "Branding, marketing, growth",
+  },
+  {
+    id: "okra",
+    value: "OKRA Tech Labs",
+    label: "OKRA Tech Labs",
+    hint: "AI products, AI automation",
+  },
+  {
+    id: "other",
+    value: "Speaker invite / Other",
+    label: "Something else",
+    hint: "Invite Sagar as a speaker, or other",
+  },
+];
+
+// Where the contact form posts. FormSubmit relays straight to the inbox below
+// and needs no account — the first submission triggers a one-time confirmation
+// email to that address. Swap this for any endpoint that accepts JSON (Formspree,
+// Web3Forms, your own route handler) and nothing else has to change; if the
+// request fails the form falls back to opening the visitor's mail client.
+export const formEndpoint = `https://formsubmit.co/ajax/${profile.email}`;
 
 // The canonical host: the apex domain redirects here, so every URL the site
 // emits (canonical, Open Graph, sitemap) must use www.

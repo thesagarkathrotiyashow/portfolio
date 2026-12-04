@@ -1,5 +1,8 @@
+import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Ventures from "@/components/Ventures";
+import About from "@/components/About";
+import Connect from "@/components/Connect";
 import Footer from "@/components/Footer";
 import { profile, seo, siteUrl, socials, ventures } from "@/lib/content";
 
@@ -29,9 +32,12 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
-      <main className="flex-1">
+      <Nav />
+      <main>
         <Hero />
         <Ventures />
+        <About />
+        <Connect />
       </main>
       <Footer />
     </>

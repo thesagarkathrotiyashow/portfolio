@@ -1,30 +1,31 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Space_Grotesk, Inter } from "next/font/google";
 import { profile, seo, siteUrl } from "@/lib/content";
 import "./globals.css";
 
-// Only the weights the page actually uses.
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+// Only the weights the pages actually use.
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space",
   subsets: ["latin"],
-  weight: ["700"],
+  weight: ["500", "700"],
   display: "swap",
 });
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: seo.title,
+  title: {
+    default: seo.title,
+    template: `%s | ${profile.name}`,
+  },
   description: seo.description,
   // Resolves against metadataBase to the www URL the apex domain redirects to.
-  // Next strips the trailing slash here; an empty path and "/" are the same
-  // resource, so this matches the sitemap entry.
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -42,13 +43,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${playfair.variable} ${inter.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col bg-background text-foreground">
-        {children}
-      </body>
+    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

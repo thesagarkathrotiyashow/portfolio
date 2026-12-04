@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { profile } from "@/lib/content";
 
@@ -10,27 +11,19 @@ async function currentYear(): Promise<number> {
 }
 
 export default async function Footer() {
-  // Resolved on the server: no hydration swap, no stale placeholder year.
   const year = await currentYear();
 
   return (
-    <footer className="border-t border-neutral-200 px-6 py-12 md:px-10">
-      <div className="mx-auto flex max-w-5xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <div>
-          <h2 className="font-playfair text-2xl font-bold text-foreground sm:text-3xl">
-            Get in touch
-          </h2>
-          <a
-            href={`mailto:${profile.email}`}
-            className="mt-2 inline-block text-lg text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
-          >
-            {profile.email}
-          </a>
-        </div>
-
-        <p className="text-sm text-neutral-500">
+    <footer>
+      <div className="wrap">
+        <span>
           &copy; {year} {profile.name}
-        </p>
+        </span>
+        <span>
+          <Link href="/#ventures">Ventures</Link> &middot;{" "}
+          <Link href="/#about">About</Link> &middot;{" "}
+          <Link href="/work-with-me">Work with me</Link>
+        </span>
       </div>
     </footer>
   );
