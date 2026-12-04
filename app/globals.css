@@ -114,27 +114,6 @@ nav .wrap {
 	font-size: 17px;
 }
 
-/* The mark is the hero portrait, cropped to the head. Tint ground plus multiply
-   so the drawing's white background disappears, same treatment as the hero. */
-.logo i {
-	width: 32px;
-	height: 32px;
-	border-radius: 50%;
-	background: var(--tint);
-	border: 1px solid var(--line);
-	overflow: hidden;
-	display: grid;
-	place-items: center;
-	font-style: normal;
-	flex: none;
-}
-
-.logo i img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	mix-blend-mode: multiply;
-}
 
 .links {
 	display: flex;
