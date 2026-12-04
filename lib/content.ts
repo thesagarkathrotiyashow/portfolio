@@ -3,7 +3,6 @@
 
 export const profile = {
   name: "Sagar Kathrotiya",
-  initials: "SK",
   role: "Entrepreneur",
   kicker: "Serial entrepreneur & podcaster",
   email: "contact@sagarkathrotiya.com",
